@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Panel - University of Eldoret Leadership Club</title>
+    
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            🎓 UoE Leadership Club
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="nav" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="programs.html">Services/Programs</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="admin.html">Admin Panel</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="logout()">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ADMIN PANEL -->
+<article class="container my-5">
+    <h2 class="section-header">Admin Panel</h2>
+    
+    <div class="card p-4 mb-4">
+        <h4>Add New Event</h4>
+        <form id="eventForm" onsubmit="addEvent(event)">
+            <div class="mb-3">
+                <label for="etitle" class="form-label">Event Title</label>
+                <input type="text" class="form-control" id="etitle" placeholder="Enter event title" required>
+            </div>
+            <div class="mb-3">
+                <label for="edate" class="form-label">Event Date</label>
+                <input type="text" class="form-control" id="edate" placeholder="e.g., January 20, 2026" required>
+            </div>
+            <div class="mb-3">
+                <label for="edesc" class="form-label">Description</label>
+                <textarea class="form-control" id="edesc" rows="3" placeholder="Event description"></textarea>
+            </div>
+            <button type="submit" class="btn btn-danger">Add Event</button>
+        </form>
+    </div>
+
+    <h4 class="mt-4">All Events</h4>
+    <div id="adminEvents"></div>
+
+    <h4 class="mt-4">Messages from Contact Form</h4>
+    <div id="messagesContainer"></div>
+</article>
+
+<!-- FOOTER -->
+<footer class="bg-primary text-white text-center p-4 mt-5">
+    <div class="container">
+        <p class="mb-2">&copy; 2026 University of Eldoret Leadership Club. All Rights Reserved.</p>
+        <p class="mb-0">
+            <a href="index.html" class="text-white me-3">Home</a>
+            <a href="about.html" class="text-white me-3">About</a>
+            <a href="programs.html" class="text-white me-3">Programs</a>
+            <a href="contact.html" class="text-white">Contact</a>
+      <a href="/" class="Logo-link ">
+  <img src="Web images/logo.jpg" alt="Club Logo" style="height: 40px; width: auto;">
+</a>  </p>
+    </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="java/script.js"></script>
+<script>
+    // Check if user is admin
+    let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    if (!currentUser || currentUser.role !== "admin") {
+        alert("Access denied. Admin privileges required.");
+        window.location.href = "login.html";
+    } else {
+        loadEvents();
+        loadMessages();
+    }
+</script>
+</body>
+</html>
