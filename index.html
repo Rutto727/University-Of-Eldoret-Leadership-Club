@@ -1,121 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Home - University of Eldoret Leadership Club</title>
-    <a href="Web images" class="Logo-link ">
-  <img src="Web images/logo.jpg" alt="Club Logo" style="height: 250px; width: 250px;;">
-</a>
-    <!-- BOOTSTRAP -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- CUSTOM CSS -->
-    <link rel="stylesheet" href="css/style.css">
-</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home – University of Eldoret Leadership Club</title>
+<meta name="description" content="Leadership training, mentorship, community service and professional development for University of Eldoret students.">
+<link rel="icon" href="Web%20images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0E4D3A;
+  --green-deep:#093628;
+  --green-mid:#1F7A54;
+  --gold:#F2B705;
+  --gold-soft:#FFF3CC;
+  --paper:#F5F8F6;
+  --ink:#10231C;
+  --muted:#4C6158;
+  --line:#D5E0DA;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:1.05rem;line-height:1.65;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
 
+/* Header */
+.site-header{position:sticky;top:0;z-index:20;background:var(--green-deep);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--gold)}
+.menu{display:flex;align-items:center;gap:.25rem;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:.5rem .85rem;border-radius:999px;text-decoration:none;font-weight:500;font-size:.97rem;color:#D9EBE2;transition:background .2s,color .2s}
+.menu a:hover{background:rgba(255,255,255,.1);color:#fff}
+.menu a[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 var(--gold);border-radius:0}
+.menu .register a{background:var(--gold);color:var(--ink);font-weight:600;margin-left:.5rem}
+.menu .register a:hover{background:#ffc928;color:var(--ink)}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:.45rem .75rem;font:inherit;font-weight:500;cursor:pointer}
+
+/* Hero */
+.hero{background:var(--green);color:#fff;padding:clamp(3rem,7vw,6rem) 0 clamp(3.5rem,8vw,6.5rem);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.9rem);font-weight:800}
+.hero .lede{margin-top:1.4rem;max-width:34rem;font-size:1.15rem;color:#CFE6DB}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-block;padding:.85rem 1.6rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:#ffc928}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.facts{display:flex;gap:2.5rem;margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.2)}
+.facts strong{display:block;font-family:var(--display);font-size:2.3rem;font-weight:800;color:var(--gold);line-height:1}
+.facts span{font-size:.95rem;color:#CFE6DB}
+.photo{position:relative;margin:0}
+.photo::before{content:"";position:absolute;inset:auto -1rem -1rem auto;width:78%;height:78%;background:var(--gold);border-radius:24px}
+.photo img{position:relative;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;background:var(--green-mid)}
+
+/* Mission */
+.mission{padding:clamp(3.5rem,8vw,6rem) 0 clamp(2rem,5vw,3rem)}
+.mission h2{font-size:clamp(1.9rem,4vw,3rem);max-width:22ch}
+.mission-text{margin-top:1.2rem;font-size:1.25rem;color:var(--muted);max-width:46rem}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);margin-top:3rem;border-top:2px solid var(--ink)}
+.pillar{padding:1.6rem 1.8rem 0 0}
+.pillar + .pillar{padding-left:1.8rem;border-left:1px solid var(--line)}
+.pillar svg,.perk svg{width:28px;height:28px;stroke:var(--green-mid);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pillar h3{font-size:1.5rem;margin:.9rem 0 .5rem}
+.pillar p{color:var(--muted)}
+.values{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.2rem;padding:0;list-style:none}
+.values li{background:var(--gold-soft);color:var(--green-deep);font-weight:600;font-size:.92rem;padding:.25rem .75rem;border-radius:999px}
+
+/* Why join */
+.join{padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(3.5rem,8vw,6rem)}
+.join-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.join h2{font-size:clamp(2rem,4vw,3.2rem);position:sticky;top:6rem}
+.join-intro{margin-top:1rem;color:var(--muted);max-width:26rem}
+.perks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.perk{display:flex;gap:1.1rem;align-items:center;padding:1.3rem 0;border-bottom:1px solid var(--line);font-size:1.15rem;font-weight:500}
+.perk .ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#E3F1EA}
+
+/* Call to action */
+.cta{background:var(--gold);padding:clamp(2.8rem,6vw,4.5rem) 0}
+.cta-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.6rem}
+.cta h2{font-size:clamp(1.9rem,4vw,3rem);max-width:18ch}
+.cta .btn-dark{background:var(--ink);color:#fff}
+.cta .btn-dark:hover{background:var(--green-deep)}
+.cta .btn-line{border-color:var(--ink);color:var(--ink)}
+.cta .btn-line:hover{background:rgba(16,35,28,.08)}
+
+/* Footer */
+.site-footer{background:var(--green-deep);color:#CFE6DB;padding:2.5rem 0;font-size:.97rem}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem}
+.foot nav{display:flex;flex-wrap:wrap;gap:1.4rem}
+.foot a{text-decoration:none}
+.foot a:hover{color:#fff;text-decoration:underline}
+.foot .brand{font-size:1rem;color:#fff}
+
+/* One entrance on load, hero only */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-grid>*{animation:rise .7s ease both}
+.hero-grid>*:nth-child(2){animation-delay:.15s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Tablet and phone */
+@media (max-width:860px){
+  .hero-grid,.join-grid{grid-template-columns:1fr}
+  .join h2{position:static}
+  .pillars{grid-template-columns:1fr}
+  .pillar,.pillar + .pillar{padding:1.5rem 0;border-left:0}
+  .pillar + .pillar{border-top:1px solid var(--line)}
+  .photo{margin-right:1rem}
+  .menu-btn{display:block}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--green-deep);padding:.5rem 1.25rem 1.2rem;border-top:1px solid rgba(255,255,255,.12)}
+  .menu.open{display:flex}
+  .menu a{padding:.8rem 1rem}
+  .menu a[aria-current="page"]{box-shadow:none;background:rgba(255,255,255,.1);border-radius:999px}
+  .menu .register a{margin:.5rem 0 0;text-align:center}
+}
+@media (max-width:480px){
+  .facts{gap:1.8rem}
+  .brand span{font-size:1rem}
+}
+</style>
+</head>
 <body>
 
-<!-- NAVIGATION BAR -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="index.html">
-            🎓 UoE Leadership Club
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div id="nav" class="collapse navbar-collapse">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="about.html">About</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="programs.html">Services/Programs</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="contact.html">Contact</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="register.html">Register</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="login.html">Login</a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
-
-<!-- HOME PAGE -->
-<header class="hero">
-    <h1>University of Eldoret Leadership Club</h1>
-    <p>Developing Ethical and Visionary Leaders</p>
-    <a href="register.html" class="btn btn-light btn-lg">Join the Club</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <img src="Web%20images/logo.jpg" alt="" width="40" height="40" onerror="this.style.display='none'">
+      <span>UoE Leadership Club</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="programs.html">Programs</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Log in</a></li>
+      <li class="register"><a href="register.html">Register</a></li>
+    </ul>
+  </div>
 </header>
 
-<article class="container my-5">
-    <h2 class="section-header">Our Mission</h2>
-    <p class="lead">
-        To empower University of Eldoret students through leadership training,
-        mentorship, community service, and professional development.
-    </p>
-    
-    <div class="row mt-5">
-        <div class="col-md-4 mb-4">
-            <div class="card h-100 p-4 text-center">
-                <h3>🎯 Vision</h3>
-                <p>To be the leading student organization in nurturing transformative leaders who impact society positively.</p>
-            </div>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Developing ethical and visionary leaders</h1>
+        <p class="lede">Leadership training, mentorship, community service and professional development for University of Eldoret students.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="register.html">Join the club</a>
+          <a class="btn btn-ghost" href="programs.html">See our programs</a>
         </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100 p-4 text-center">
-                <h3>🤝 Values</h3>
-                <p>Integrity, Excellence, Service, Innovation, and Teamwork guide everything we do.</p>
-            </div>
+        <div class="facts">
+          <div><strong>500+</strong><span>members trained</span></div>
+          <div><strong>50+</strong><span>community projects completed</span></div>
         </div>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100 p-4 text-center">
-                <h3>🌟 Impact</h3>
-                <p>Over 500 members trained, 50+ community projects completed, and countless lives transformed.</p>
-            </div>
-        </div>
+      </div>
+      <figure class="photo">
+        <img src="Web%20images/leardership%20team.jpg" alt="The University of Eldoret Leadership Club team" width="800" height="600" onerror="this.style.display='none'">
+      </figure>
     </div>
-    
-    <h3 class="mt-5">Why Join Us?</h3>
-    <ul class="list-group">
-        <li class="list-group-item">📚 Access to exclusive leadership workshops and seminars</li>
-        <li class="list-group-item">🎓 Mentorship from experienced leaders and alumni</li>
-        <li class="list-group-item">🌍 Opportunities for community service and social impact</li>
-        <li class="list-group-item">💼 Professional networking and career development</li>
-        <li class="list-group-item">🏆 Leadership certificates and recognition</li>
-    </ul>
-    
-    <div class="text-center mt-5">
-        <img src="Web images/leardership team.jpg" alt="Leadership Team" class="img-fluid rounded shadow" style="max-height: 200px;">
-    </div>
-</article>
+  </section>
 
-<!-- FOOTER -->
-<footer class="bg-primary text-white text-center p-4 mt-5">
-    <div class="container">
-        <p class="mb-2">&copy; 2026 University of Eldoret Leadership Club. All Rights Reserved.</p>
-        <p class="mb-0">
-            <a href="index.html" class="text-white me-3">Home</a>
-            <a href="about.html" class="text-white me-3">About</a>
-            <a href="programs.html" class="text-white me-3">Programs</a>
-            <a href="contact.html" class="text-white">Contact</a>
-       <a href="/" class="Logo-link ">
-  <img src="Web images/logo.jpg" alt="Club Logo" style="height: 40px; width: auto;">
-</a> </p>
+  <section class="mission" id="mission">
+    <div class="wrap">
+      <h2>Our mission</h2>
+      <p class="mission-text">To empower University of Eldoret students through leadership training, mentorship, community service, and professional development.</p>
+      <div class="pillars">
+        <article class="pillar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <h3>Vision</h3>
+          <p>To be the leading student organization in nurturing transformative leaders who impact society positively.</p>
+        </article>
+        <article class="pillar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <h3>Values</h3>
+          <p>These five guide everything we do.</p>
+          <ul class="values">
+            <li>Integrity</li><li>Excellence</li><li>Service</li><li>Innovation</li><li>Teamwork</li>
+          </ul>
+        </article>
+        <article class="pillar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          <h3>Impact</h3>
+          <p>Over 500 members trained, 50+ community projects completed, and countless lives transformed.</p>
+        </article>
+      </div>
     </div>
+  </section>
+
+  <section class="join" id="why-join">
+    <div class="wrap join-grid">
+      <div>
+        <h2>Why join us?</h2>
+        <p class="join-intro">Membership gives you the skills, the people and the recognition to lead well, on campus and after it.</p>
+      </div>
+      <ul class="perks">
+        <li class="perk"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>Exclusive leadership workshops and seminars</li>
+        <li class="perk"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Mentorship from experienced leaders and alumni</li>
+        <li class="perk"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></span>Community service and social impact opportunities</li>
+        <li class="perk"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>Professional networking and career development</li>
+        <li class="perk"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></span>Leadership certificates and recognition</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <h2>Ready to start leading?</h2>
+      <div class="actions" style="margin-top:0">
+        <a class="btn btn-dark" href="register.html">Join the club</a>
+        <a class="btn btn-line" href="contact.html">Contact us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <a class="brand" href="index.html">
+      <img src="Web%20images/logo.jpg" alt="" width="40" height="40" onerror="this.style.display='none'">
+      <span>UoE Leadership Club</span>
+    </a>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="programs.html">Programs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p>© 2026 University of Eldoret Leadership Club. All rights reserved.</p>
+  </div>
 </footer>
 
-<!-- JAVASCRIPT -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="java/script.js"></script>
+<script>
+  var btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+  btn.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+</script>
 </body>
 </html>
